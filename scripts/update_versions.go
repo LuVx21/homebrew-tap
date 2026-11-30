@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -109,7 +110,11 @@ func main() {
 }
 
 func aaa(rbPath string, row Row) {
-	lines, _ := ReadLines(rbPath)
+	lines, err := ReadLines(rbPath)
+	if err != nil {
+		fmt.Printf("%-40s 读取rb文件失败: 文件: %v 错误: %v\n", row.APP, rbPath, err)
+		return
+	}
 	curVersion := ""
 	for _, line := range lines {
 		if strings.Contains(line, "version ") {
@@ -154,7 +159,7 @@ func aaa(rbPath string, row Row) {
 	}
 	rawTag, _ := latest["tag_name"].(string)
 	tagName := normalizeVersion(rawTag)
-	fmt.Printf("%-40s 当前版本: %-15s 最新版本: %-15s\n", row.APP, curVersion, tagName)
+	fmt.Printf("%-40s 更新: %-5v 当前版本: %-15s 最新版本: %-15s\n", row.APP, curVersion == tagName, curVersion, tagName)
 	if tagName == "" || !compareVersion(curVersion, tagName) {
 		return
 	}
@@ -170,6 +175,7 @@ func aaa(rbPath string, row Row) {
 		appleName: strings.ReplaceAll(row.AppleSilicon, "#{VERSION}", tagName),
 		intelName: strings.ReplaceAll(row.Intel, "#{VERSION}", tagName),
 	}
+	var downloadUrls []string
 	for _, asset := range assets {
 		// 已找全
 		if v.appleSha256 != "" && v.intelSha256 != "" {
@@ -195,15 +201,22 @@ func aaa(rbPath string, row Row) {
 			continue
 		}
 
+		browserDownloadUrl, _ := aa["browser_download_url"].(string)
 		if labelName == v.appleName || name == v.appleName {
 			v.appleSha256 = sha256
+			downloadUrls = append(downloadUrls, browserDownloadUrl)
 		}
 		if labelName == v.intelName || name == v.intelName {
 			v.intelSha256 = sha256
+			downloadUrls = append(downloadUrls, browserDownloadUrl)
 		}
 	}
 
 	replaceVersionAndSHA256(rbPath, v)
+
+	slices.Sort(downloadUrls)
+	downloadUrls = slices.Compact(downloadUrls)
+	fmt.Println(downloadUrls)
 }
 
 // normalizeVersion 去掉 tag 的前缀，v1.2.3 和 macos-v0.10.4 都归一化成 1.2.3、0.10.4
@@ -282,4 +295,21 @@ func partValue(parts []string, idx int) int {
 		return v
 	}
 	return 100 + int(s[0])
+}
+
+// setOutput 写GITHUB_OUTPUT
+func setOutput(key, value string) error {
+	outputFile := os.Getenv("GITHUB_OUTPUT")
+	if outputFile == "" {
+		return fmt.Errorf("GITHUB_OUTPUT environment variable not set")
+	}
+
+	f, err := os.OpenFile(outputFile, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+
+	_, err = fmt.Fprintf(f, "%s=%s\n", key, value)
+	return err
 }
