@@ -159,7 +159,7 @@ func aaa(rbPath string, row Row) {
 	}
 	rawTag, _ := latest["tag_name"].(string)
 	tagName := normalizeVersion(rawTag)
-	fmt.Printf("%-40s 更新: %-5v 当前版本: %-15s 最新版本: %-15s\n", row.APP, curVersion == tagName, curVersion, tagName)
+	fmt.Printf("%-40s 更新: %-5v 当前版本: %-15s 最新版本: %-15s\n", row.APP, curVersion != tagName, curVersion, tagName)
 	if tagName == "" || !compareVersion(curVersion, tagName) {
 		return
 	}
