@@ -2,7 +2,7 @@ package main
 
 import (
 	"bufio"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"io"
 	"net/http"
@@ -18,6 +18,8 @@ var (
 	versionRe = regexp.MustCompile(`(?m)^\s*version\s+"([^"]*)"`)
 	dualRe    = regexp.MustCompile(`(?m)^\s*sha256\s+arm:\s*"([^"]*)",\s*\n\s*intel:\s*"([^"]*)"`)
 	singleRe  = regexp.MustCompile(`(?m)^\s*sha256\s+"([^"]*)"`)
+	// tag 前缀，如 v1.2.3、macos-v0.10.4 中的 "v"、"macos-v"
+	tagPrefixRe = regexp.MustCompile(`^[^\d]*`)
 
 	// 字符串优先级（越低越旧）
 	versionOrder = map[string]int{"preview": 0, "alpha": 1, "beta": 2, "rc": 3, "": 4}
@@ -30,7 +32,7 @@ var (
 			IdleConnTimeout:     90 * time.Second,
 		},
 	}
-	BEARER_TOKEN = ""
+	BEARER_TOKEN = os.Getenv("GITHUB_TOKEN")
 )
 
 type (
@@ -72,7 +74,11 @@ func main() {
 		os.Chdir(cur)
 	}
 	cur, _ = filepath.Abs(cur)
-	lines, _ := ReadLines(filepath.Join(cur, "README.md"))
+	lines, err := ReadLines(filepath.Join(cur, "README.md"))
+	if err != nil {
+		fmt.Printf("读取 README.md 失败: %v\n", err)
+		return
+	}
 	from, to := -1, -1
 	for i, line := range lines {
 		if line == "Actions自动更新:" {
@@ -87,7 +93,15 @@ func main() {
 			to = i
 		}
 	}
+	if from < 0 || to < from {
+		fmt.Println("README.md 中未找到 “Actions自动更新:” 表格")
+		return
+	}
 	rows := parseMarkdownTable(lines[from : to+1])
+	if len(rows) == 0 {
+		fmt.Println("README.md 的更新表格为空")
+		return
+	}
 	for _, row := range rows {
 		fmt.Println(strings.Repeat("-", 80))
 		aaa(filepath.Join(cur, row.RB), row)
@@ -106,7 +120,7 @@ func aaa(rbPath string, row Row) {
 		}
 	}
 	if curVersion == "" {
-		fmt.Printf("%-40s 当前版本获取失败 %v`\n", row.APP)
+		fmt.Printf("%-40s 当前版本获取失败\n", row.APP)
 		return
 	}
 	_url := fmt.Sprintf("https://api.github.com/repos/%s/releases/latest", row.APP)
@@ -119,20 +133,35 @@ func aaa(rbPath string, row Row) {
 	}
 
 	resp, err := httpClient.Do(req)
-	if err != nil || resp.StatusCode/100 != 2 {
-		fmt.Printf("%-40s 请求github api失败 %v`\n", row.APP, err)
+	if err != nil {
+		fmt.Printf("%-40s 请求 github api 失败: %v\n", row.APP, err)
 		return
 	}
 	defer resp.Body.Close()
-	body, _ := io.ReadAll(resp.Body)
-	var latest jsonObject
-	json.Unmarshal(body, &latest)
-	tagName := ""
-	if _, ok := latest["tag_name"]; ok {
-		tagName = strings.TrimPrefix(latest["tag_name"].(string), "v")
+	if resp.StatusCode/100 != 2 {
+		fmt.Printf("%-40s 请求 github api 失败: HTTP %s（可能触发限流）\n", row.APP, resp.Status)
+		return
 	}
-	fmt.Printf("%-40s 当前版本: %-15s 最新版本: %-15s \n", row.APP, curVersion, tagName)
-	if tagName == "" || latest["assets"] == nil || !compareVersion(curVersion, tagName) {
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		fmt.Printf("%-40s 读取 github api 响应失败: %v\n", row.APP, err)
+		return
+	}
+	var latest jsonObject
+	if err := json.Unmarshal(body, &latest); err != nil {
+		fmt.Printf("%-40s 解析 github api 响应失败: %v\n", row.APP, err)
+		return
+	}
+	rawTag, _ := latest["tag_name"].(string)
+	tagName := normalizeVersion(rawTag)
+	fmt.Printf("%-40s 当前版本: %-15s 最新版本: %-15s\n", row.APP, curVersion, tagName)
+	if tagName == "" || !compareVersion(curVersion, tagName) {
+		return
+	}
+
+	assets, ok := latest["assets"].([]any)
+	if !ok {
+		fmt.Printf("%-40s 最新版本 %s 缺少 assets 信息\n", row.APP, rawTag)
 		return
 	}
 
@@ -141,25 +170,29 @@ func aaa(rbPath string, row Row) {
 		appleName: strings.ReplaceAll(row.AppleSilicon, "#{VERSION}", tagName),
 		intelName: strings.ReplaceAll(row.Intel, "#{VERSION}", tagName),
 	}
-	for _, asset := range latest["assets"].([]any) {
+	for _, asset := range assets {
 		// 已找全
 		if v.appleSha256 != "" && v.intelSha256 != "" {
 			break
 		}
-		aa := asset.(jsonObject)
-		labelName, name := "", ""
-		if aa["label"] != nil {
-			labelName = aa["label"].(string)
+		aa, ok := asset.(jsonObject)
+		if !ok {
+			continue
 		}
-		if aa["name"] != nil {
-			name = aa["name"].(string)
+		labelName, name := "", ""
+		if s, ok := aa["label"].(string); ok {
+			labelName = s
+		}
+		if s, ok := aa["name"].(string); ok {
+			name = s
 		}
 		if labelName == "" && name == "" {
 			continue
 		}
-		sha256 := strings.TrimPrefix(aa["digest"].(string), "sha256:")
+		sha256, _ := aa["digest"].(string)
+		sha256 = strings.TrimPrefix(sha256, "sha256:")
 		if sha256 == "" {
-			sha256 = ":no_check"
+			continue
 		}
 
 		if labelName == v.appleName || name == v.appleName {
@@ -169,7 +202,20 @@ func aaa(rbPath string, row Row) {
 			v.intelSha256 = sha256
 		}
 	}
+
 	replaceVersionAndSHA256(rbPath, v)
+}
+
+// normalizeVersion 去掉 tag 的前缀，v1.2.3 和 macos-v0.10.4 都归一化成 1.2.3、0.10.4
+func normalizeVersion(tag string) string {
+	tag = strings.TrimSpace(tag)
+	if tag == "" {
+		return ""
+	}
+	if m := tagPrefixRe.FindStringIndex(tag); m != nil && m[1] > 0 {
+		tag = tag[m[1]:]
+	}
+	return tag
 }
 
 func replaceVersionAndSHA256(rbPath string, v version) error {
