@@ -1,8 +1,8 @@
 cask "luvx-winc" do
   arch arm: "arm64", intel: "x64"
-  version "0.2.0"
-  sha256 arm:   "4d8004bee967504658779b026c8d2765aceca6e9786da8651d64ef0ef6431a1d",
-         intel: "00355331dade791fcc51973dd6252a53c166891dcd4bf67308c3b0c1a9f70cc1"
+  version "0.2.145"
+  sha256 arm:   "cd28c607f4ac78f3dfc5f70f3ffb73b8e8b39d6bd61bd960e43ed3eb3c582d4a",
+         intel: "fdf19a70903be787e373d62d85d147bd48430592e938dc50de7eca3be9129d90"
 
   url "https://github.com/DEEIX-AI/Winc/releases/download/v#{version}/Winc-#{version}-macos-#{arch}.dmg"
   name "Winc"
