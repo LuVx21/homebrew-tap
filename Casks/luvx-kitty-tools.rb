@@ -1,9 +1,8 @@
 cask "luvx-kitty-tools" do
   arch arm: "arm64", intel: "x86_64"
-
-  version "0.10.4"
-  sha256 arm:   "93ce5be177b6c9f0eb0d765de11b85e44fec4e7bfcb3b076eec981e670a0139f",
-         intel: "ecf88dc94114947d7941d18470e36355bc833b3245d187ff68565b529db8d047"
+  version "0.10.5"
+  sha256 arm:   "97a944964fc75e3467a148d6bf4dd8e800cfadc25a748751feec75b5072026cf",
+         intel: "7b6b0814dc0ab658dca574e04af5d81fef7fcc1a5063134dfce90068021cd7fb"
 
   url "https://github.com/YyAdnBug/kitty-tools/releases/download/macos-v#{version}/Kitty.Tools_#{version}_#{arch}.dmg"
   name "kitty-tools"
