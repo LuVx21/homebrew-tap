@@ -14,6 +14,7 @@ cask_urls=(
     "https://${github}/lifedever/homebrew-tap/refs/heads/main/Casks/task-tick.rb"
     "https://${github}/momenbasel/homebrew-pesty/refs/heads/main/Casks/pesty.rb"
     "https://${github}/t8y2/homebrew-tap/refs/heads/main/Casks/motty.rb"
+    "https://${github}/ys-ll/homebrew-uniterm/refs/heads/main/Casks/uniterm.rb"
 )
 # 常用
 cask_urls+=(
@@ -21,6 +22,7 @@ cask_urls+=(
     "https://${github}/Homebrew/homebrew-cask/refs/heads/main/Casks/n/neohtop.rb"
     "https://${github}/Homebrew/homebrew-cask/refs/heads/main/Casks/o/orbit.rb"
     "https://${github}/Homebrew/homebrew-cask/refs/heads/main/Casks/z/zedis.rb"
+    "https://${github}/Homebrew/homebrew-cask/refs/heads/main/Casks/t/thinkrail.rb"
 )
 
 # 非官方
