@@ -1,6 +1,6 @@
 cask "luvx-pixwit" do
-  version "1.19.1"
-  sha256 "d9f8c78ce0e12644d1c6f5c8a122b199421a95164060e9e31443f9066988da49"
+  version "1.22.3"
+  sha256 "84911dbefe94267e666070e972cf8545330a6e8fc1a72a571ca7c5c0f105cd8e"
 
   url "https://github.com/yun-cun-li/PixWit/releases/download/v#{version}/PixWit-#{version}-macOS-arm64.dmg"
   name "PixWit"
