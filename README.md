@@ -15,6 +15,7 @@ Actions自动更新:
 | Casks/luvx-orbit.rb              | ycl-2004/Orbit                  | Orbit-macOS-v#{VERSION}.zip                                   | Orbit-macOS-v#{VERSION}.zip                                    |
 | Casks/luvx-pixwit.rb             | yun-cun-li/PixWit               | PixWit-#{VERSION}-macOS-arm64.dmg                             |                                                                |
 | Casks/luvx-rayburst.rb           | AnInsomniacy/rayburst           | Rayburst_#{VERSION}_aarch64.dmg                               | Rayburst_#{VERSION}_x64.dmg                                    |
+| Casks/luvx-sshyard.rb            | Licoy/sshyard                   | sshyard-#{VERSION}-arm64.dmg                                  | sshyard-#{VERSION}-amd64.dmg                                   |
 | Casks/luvx-swiftmtp.rb           | Neighbor-Z/SwiftMTP             | SwiftMTP-#{VERSION}.dmg                                       |                                                                |
 | Casks/luvx-tchmaterial-parser.rb | happycola233/tchMaterial-parser | tchMaterial-parser-mac-arm64.zip                              | tchMaterial-parser-mac-x64.zip                                 |
 | Casks/luvx-winc.rb               | DEEIX-AI/Winc                   | Winc-#{VERSION}-macos-arm64.dmg                               | Winc-#{VERSION}-macos-x64.dmg                                  |
