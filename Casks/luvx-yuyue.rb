@@ -26,5 +26,7 @@ cask "luvx-yuyue" do
   end
 
   zap trash: [
+    "~/Library/Application Scripts/app.yuyue.Yuyue",
+    "~/Library/Containers/app.yuyue.Yuyue",
   ]
 end

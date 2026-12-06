@@ -20,5 +20,8 @@ cask "luvx-duckcat" do
   end
 
   zap trash: [
+    "~/.duckcat",
+    "~/Library/Application Support/Duckcat",
+    "~/Library/Preferences/com.duckcat.app.plist",
   ]
 end
