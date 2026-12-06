@@ -21,6 +21,7 @@ Actions自动更新:
 | Casks/luvx-swiftmtp.rb           | Neighbor-Z/SwiftMTP             | SwiftMTP-#{VERSION}.dmg                                       |                                                                |
 | Casks/luvx-tchmaterial-parser.rb | happycola233/tchMaterial-parser | tchMaterial-parser-mac-arm64.zip                              | tchMaterial-parser-mac-x64.zip                                 |
 | Casks/luvx-winc.rb               | DEEIX-AI/Winc                   | Winc-#{VERSION}-macos-arm64.dmg                               | Winc-#{VERSION}-macos-x64.dmg                                  |
+| Casks/luvx-yuyue.rb              | inokoru/yuyue                   | Yuyue-mac-arm64.zip                                           | Yuyue-mac-x86_64.zip                                           |
 | Casks/luvx-zap.rb                | zerx-lab/zap                    | Zap-arm64.dmg                                                 | Zap-intel.dmg                                                  |
 
 非自动更新:
