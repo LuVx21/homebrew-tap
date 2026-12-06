@@ -16,6 +16,8 @@ cask_urls=(
     "https://${github}/t8y2/homebrew-tap/refs/heads/main/Casks/motty.rb"
     "https://${github}/ys-ll/homebrew-uniterm/refs/heads/main/Casks/uniterm.rb"
     "https://${github}/helson-lin/homebrew-tap/refs/heads/main/Casks/dual.rb"
+    "https://${github}/komi-store/homebrew-komi-store/refs/heads/main/Casks/komi-store.rb"
+    "https://${github}/sorrycc/Mayoi/refs/heads/main/Casks/mayoi.rb"
 )
 # 常用
 cask_urls+=(
