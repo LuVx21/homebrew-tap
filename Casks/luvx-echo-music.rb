@@ -1,9 +1,8 @@
 cask "luvx-echo-music" do
   arch arm: "arm64", intel: "x64"
-
-  version "2.3.2"
-  sha256 arm:   "db9c329e8d2fb14dade226fe44d34cb91c4ff6fcb5563ac6259a458f6b27172a",
-         intel: "ed0d0c45690366c0427154fe04624f7400aa2973fd9ac55db9b10495cfb901fb"
+  version "2.3.3"
+  sha256 arm:   "fd160532a393eda96861088215f71022bf89d8601e1ca97dab357ac928423025",
+         intel: "9474e5723113756747c91b6f1a2bccee651173e4cde13aa908cf16e782de6b0d"
 
   url "https://github.com/hoowhoami/EchoMusic/releases/download/v#{version}/EchoMusic-#{version}-mac-#{arch}.zip"
   name "EchoMusic"

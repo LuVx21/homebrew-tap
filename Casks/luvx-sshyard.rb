@@ -1,9 +1,8 @@
 cask "luvx-sshyard" do
   arch arm: "arm64", intel: "amd64"
-
-  version "1.10.0"
-  sha256 arm:   "eab6581b0db4d190f725aa27777899a53264ab1ccce9a61c05915e923a446a72",
-         intel: "d0b4758dffc2a8bc09ba5967e68beca45e4ce9158cd81aad01897433a91f3aeb"
+  version "1.10.1"
+  sha256 arm:   "f250073fc285339dd0ed207be9a4f4e7c3b2645d6bdd6fb64ac887b3de660170",
+         intel: "8fdeac43662ba176d1d2f6cea3ac013e39c176982fc32c5c94985887567507a8"
 
   url "https://github.com/Licoy/sshyard/releases/download/v#{version}/sshyard-#{version}-#{arch}.dmg"
   name "SShYard"

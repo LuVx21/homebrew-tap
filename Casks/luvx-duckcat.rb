@@ -1,9 +1,8 @@
 cask "luvx-duckcat" do
   arch arm: "arm64", intel: "amd64"
-
-  version "0.1.0"
-  sha256 arm:   "133b2b34908800fb736edc5b97a931dc443f40e010862dcda6b2c66896374fd6",
-         intel: "61d2f3c9d9c443399d53da2ff311713c4d05c86ea56f95a3a457ac51712ff7bf"
+  version "0.2.0"
+  sha256 arm:   "4aef3f0c74da2afa37738a9d7dadbdc0c7ecd72f755647911dec442b4f126d68",
+         intel: "4aef3f0c74da2afa37738a9d7dadbdc0c7ecd72f755647911dec442b4f126d68"
 
   url "https://github.com/mengdu/duckcat/releases/download/v#{version}/duckcat-#{version}-#{arch}.dmg"
   name "DuckCat"
