@@ -3,7 +3,7 @@ Actions自动更新:
 | rb                               | APP                             | Apple Silicon                                                 | Intel                                                          |
 | :------------------------------- | :------------------------------ | :------------------------------------------------------------ | :------------------------------------------------------------- |
 | Casks/luvx-ad-cleaner.rb         | rddmwmddr/android-ad-cleaner    | AndroidAdCleaner-#{VERSION}-mac-arm64.dmg                     | AndroidAdCleaner-#{VERSION}-mac-intel.dmg                      |
-| Casks/luvx-arc-md.rb             | Ciao1019/ArcMD                  | arcmd-#{version}-arm64.dmg                                    | arcmd-#{version}-amd64.dmg                                     |
+| Casks/luvx-arc-md.rb             | Ciao1019/ArcMD                  | arcmd-#{VERSION}-arm64.dmg                                    | arcmd-#{VERSION}-amd64.dmg                                     |
 | Casks/luvx-clash-party.rb        | mihomo-party-org/clash-party    | clash-party-macos-#{VERSION}-arm64.pkg                        | clash-party-macos-#{VERSION}-x64.pkg                           |
 | Casks/luvx-clash-verge.rb        | clash-verge-rev/clash-verge-rev | Clash.Verge_#{VERSION}_aarch64.dmg                            | Clash.Verge_#{VERSION}_x64.dmg                                 |
 | Casks/luvx-clashmac.rb           | 666OS/ClashMac                  | ClashMac-#{VERSION}.dmg                                       | ClashMac-#{VERSION}.dmg                                        |
