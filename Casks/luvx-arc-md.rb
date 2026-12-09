@@ -1,6 +1,6 @@
 cask "luvx-arc-md" do
   arch arm: "arm64", intel: "amd64"
-  version "0.8.1"
+  version "0.8.2"
   sha256 arm:   "",
          intel: ""
 
