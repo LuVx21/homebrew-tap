@@ -1,9 +1,9 @@
 cask "pastememo" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "1.19.0"
-  sha256 arm:   "59b306f0d77c834fefea0af1c5473e3a844b43c63aff3bcabe496234fcf0c10d",
-         intel: "d843f9daef3bcf31bd05eb2da5b3b5c785ecf8e11fb11e41f009d5045b8a8661"
+  version "1.19.1"
+  sha256 arm:   "4e24466e639592f02c2246d75a05e982e12e225a8bef1c72994797eb26874ca8",
+         intel: "1d29dc8299dad9300096ee28a7c86a9402e7622c0fddcd2e30475c7082b91148"
 
   url "https://github.com/lifedever/PasteMemo-app/releases/download/v#{version}/PasteMemo-#{version}-#{arch}.dmg"
   name "PasteMemo"
