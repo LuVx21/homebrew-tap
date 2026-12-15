@@ -1,8 +1,8 @@
 cask "luvx-yuyue" do
   arch arm: "arm64", intel: "x86_64"
-  version "0.2.4"
-  sha256 arm:   "6923e1337c6acb4dcbe8e1b91f6bddf5cfc9e95076ab51410431f8ebd0a34dbf",
-         intel: "ab694137a8103ee0eb2da3c007468ee298882c2e378fe897562c628ce3d92e6c"
+  version "0.3.0"
+  sha256 arm:   "9c8f135312594a44d16e81377bdbb4bdd349193fbd4bbece5585abf6b83daca7",
+         intel: "1a239627870fad408ba5c10cbb95a8ba157799a621c184afcfbb78bfec026df9"
 
   url "https://github.com/inokoru/yuyue/releases/download/v#{version}/Yuyue-mac-#{arch}.zip"
   name "语阅"
