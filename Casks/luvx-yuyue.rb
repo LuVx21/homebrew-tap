@@ -4,7 +4,7 @@ cask "luvx-yuyue" do
   sha256 arm:   "9c8f135312594a44d16e81377bdbb4bdd349193fbd4bbece5585abf6b83daca7",
          intel: "1a239627870fad408ba5c10cbb95a8ba157799a621c184afcfbb78bfec026df9"
 
-  url "https://github.com/inokoru/yuyue/releases/download/v#{version}/Yuyue-mac-#{arch}.zip"
+  url "https://gh-proxy.org/https://github.com/inokoru/yuyue/releases/download/v#{version}/Yuyue-mac-#{arch}.zip"
   name "语阅"
   desc "读书、听书的本地阅读器，支持 Mac、Windows、Android、iPhone 和 iPad。没有账号，不用登录，书和笔记都留在你自己的设备上。"
   homepage "https://github.com/inokoru/yuyue"

@@ -4,7 +4,7 @@ cask "luvx-duckcat" do
   sha256 arm:   "c711495a624445505d01197721433e3270d9469467d8044cb8e23baa0e748c01",
          intel: "c711495a624445505d01197721433e3270d9469467d8044cb8e23baa0e748c01"
 
-  url "https://github.com/mengdu/duckcat/releases/download/v#{version}/duckcat-#{version}-#{arch}.dmg"
+  url "https://gh-proxy.org/https://github.com/mengdu/duckcat/releases/download/v#{version}/duckcat-#{version}-#{arch}.dmg"
   name "DuckCat"
   desc "A fast, native desktop SQL client for DuckDB."
   homepage "https://github.com/mengdu/duckcat"

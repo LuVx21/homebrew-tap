@@ -5,7 +5,7 @@ cask "luvx-zap" do
   sha256 arm:   "885281050b501478dd96a2e501f11283ab06a59bb8a9c469cfd32b7fb30eef39",
          intel: "60d3ad10c1918453f533c107c915d21f0ad04dafffca219b3c2a8c04fa57b252"
 
-  url "https://github.com/zerx-lab/zap/releases/download/v#{version}/Zap-#{arch}.dmg"
+  url "https://gh-proxy.org/https://github.com/zerx-lab/zap/releases/download/v#{version}/Zap-#{arch}.dmg"
   name "Zap"
   desc "Warp的开源版本,支持多AI供应商"
   homepage "https://github.com/zerx-lab/zap"

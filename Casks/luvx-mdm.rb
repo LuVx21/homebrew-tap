@@ -4,7 +4,7 @@ cask "luvx-mdm" do
   sha256 arm:   "",
          intel: ""
 
-  url "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v#{version}/MisterDownloadManager-#{version}-macos-#{arch}-experimental.dmg"
+  url "https://gh-proxy.org/https://github.com/anefzaoui/misterdownloadmanager/releases/download/v#{version}/MisterDownloadManager-#{version}-macos-#{arch}-experimental.dmg"
   name "MisterDownloadManager"
   desc "一个下载工具,类似IDM"
   homepage "https://github.com/anefzaoui/misterdownloadmanager"

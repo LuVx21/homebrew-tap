@@ -4,7 +4,7 @@ cask "luvx-echo-music" do
   sha256 arm:   "fd160532a393eda96861088215f71022bf89d8601e1ca97dab357ac928423025",
          intel: "9474e5723113756747c91b6f1a2bccee651173e4cde13aa908cf16e782de6b0d"
 
-  url "https://github.com/hoowhoami/EchoMusic/releases/download/v#{version}/EchoMusic-#{version}-mac-#{arch}.zip"
+  url "https://gh-proxy.org/https://github.com/hoowhoami/EchoMusic/releases/download/v#{version}/EchoMusic-#{version}-mac-#{arch}.zip"
   name "EchoMusic"
   desc "一个简约的第三方酷狗概念版音乐播放器"
   homepage "https://github.com/hoowhoami/EchoMusic"

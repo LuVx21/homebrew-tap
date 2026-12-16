@@ -2,7 +2,7 @@ cask "luvx-clashx-meta" do
   version "1.4.48"
   sha256 "53b8384423507aa305d9411dc2643c0e5ef02da442ff97d307602341301eca12"
 
-  url "https://github.com/MetaCubeX/ClashX.Meta/releases/download/v#{version}/ClashX.Meta.zip"
+  url "https://gh-proxy.org/https://github.com/MetaCubeX/ClashX.Meta/releases/download/v#{version}/ClashX.Meta.zip"
   name "ClashX Meta"
   desc "Rule based proxy based on Clash"
   homepage "https://github.com/MetaCubeX/ClashX.Meta"

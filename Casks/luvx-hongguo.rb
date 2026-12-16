@@ -3,7 +3,7 @@ cask "luvx-hongguo" do
   sha256 arm:   "2103400f16fbd86998125ea0a7218b4533a4d1359a19bf2552f41fae0546a2ed",
          intel: "2103400f16fbd86998125ea0a7218b4533a4d1359a19bf2552f41fae0546a2ed"
 
-  url "https://github.com/yangbin1322/hongguo-player/releases/download/v#{version}/hongguo-v#{version}-macos-universal.zip"
+  url "https://gh-proxy.org/https://github.com/yangbin1322/hongguo-player/releases/download/v#{version}/hongguo-v#{version}-macos-universal.zip"
   name "hongguo"
   desc "红果免费短剧-yangbin1322"
   homepage "https://github.com/yangbin1322/hongguo-player"
