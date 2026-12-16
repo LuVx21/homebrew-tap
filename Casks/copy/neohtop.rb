@@ -29,7 +29,7 @@ cask "neohtop" do
     ]
   end
 
-  url "https://github.com/Abdenasser/neohtop/releases/download/v#{version}/#{url_arch}NeoHtop_#{version}_#{arch}.#{os}"
+  url "https://gh-proxy.org/https://github.com/Abdenasser/neohtop/releases/download/v#{version}/#{url_arch}NeoHtop_#{version}_#{arch}.#{os}"
   name "NeoHtop"
   desc "Htop on steroids"
   homepage "https://abdenasser.github.io/neohtop/"

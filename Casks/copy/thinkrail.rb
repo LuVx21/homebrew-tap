@@ -7,7 +7,7 @@ cask "thinkrail" do
          x86_64_linux: "49289235c3e02d589acf72ff04cc8ae3925ea8f0f8616555496b95c49088fc9b"
 
   on_macos do
-    url "https://github.com/JetBrains/thinkrail/releases/download/v#{version}/thinkrail-desktop-darwin-arm64.dmg"
+    url "https://gh-proxy.org/https://github.com/JetBrains/thinkrail/releases/download/v#{version}/thinkrail-desktop-darwin-arm64.dmg"
 
     auto_updates true
     depends_on arch: :arm64
@@ -23,7 +23,7 @@ cask "thinkrail" do
         rmdir: "~/.thinkrail"
   end
   on_linux do
-    url "https://github.com/JetBrains/thinkrail/releases/download/v#{version}/stable-linux-#{arch}-ThinkRail-#{version}.tar.zst"
+    url "https://gh-proxy.org/https://github.com/JetBrains/thinkrail/releases/download/v#{version}/stable-linux-#{arch}-ThinkRail-#{version}.tar.zst"
 
     command_wrapper "thinkrail-desktop", executable: "#{staged_path}/ThinkRail/bin/launcher"
 

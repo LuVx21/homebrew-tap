@@ -5,7 +5,7 @@ cask "mayoi" do
   sha256 arm:   "15582cb3ef9f7f5e12d3e432d1fba301ae9c9bacdca5510972ca9aa41c70ff94",
          intel: "54168ea8f779cddd6c6403b0c6107963fb6843891aa0fac86ce5b0dec49ac409"
 
-  url "https://github.com/sorrycc/Mayoi/releases/download/v#{version}/mayoi-#{version}-#{arch}.dmg"
+  url "https://gh-proxy.org/https://github.com/sorrycc/Mayoi/releases/download/v#{version}/mayoi-#{version}-#{arch}.dmg"
   name "Mayoi"
   desc "Small, fast code editor"
   homepage "https://github.com/sorrycc/Mayoi"

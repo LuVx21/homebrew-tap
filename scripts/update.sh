@@ -5,6 +5,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
 github="raw.githubusercontent.com"
+proxy="https://gh-proxy.org/"
 
 # 非官方
 cask_urls=(
@@ -38,9 +39,13 @@ formula_urls+=(
 
 # 先下载到临时文件，成功后再替换，避免下载失败时把原文件清空
 fetch() {
-    local url="$1" dest="$2" tmp
+    local url="$1" dest="$2" apply_proxy="${3:-0}" tmp
     tmp="$(mktemp "${dest}.XXXXXX")" || return 1
     if curl -fsSL --retry 3 --connect-timeout 10 "$url" -o "$tmp"; then
+        if [[ "$apply_proxy" == "1" ]]; then
+            # 只给 cask 文件中的 url 加上代理前缀，已带前缀的跳过
+            PROXY="$proxy" perl -pi -e 's{(url ")https://(?!gh-proxy\.org/)}{$1$ENV{PROXY}https://}g' "$tmp"
+        fi
         mv "$tmp" "$dest"
     else
         rm -f "$tmp"
@@ -51,7 +56,7 @@ fetch() {
 
 failed=0
 for url in "${cask_urls[@]}"; do
-    fetch "$url" "./Casks/copy/$(basename "$url")" || failed=1
+    fetch "$url" "./Casks/copy/$(basename "$url")" 1 || failed=1
 done
 
 for url in "${formula_urls[@]}"; do

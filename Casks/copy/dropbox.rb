@@ -6,13 +6,13 @@ cask "dropbox" do
   sha256 arm:   "0cf3def12ebe934bf4e16381d3e90360a20c59fe2de5fc1498c16e028f59a2d8",
          intel: "6fe11904faa5e655f695621c8dc81f60356a3d370b37715e3ca6a24de27f3a05"
 
-  url "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20#{version}#{arch}.dmg"
+  url "https://gh-proxy.org/https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20#{version}#{arch}.dmg"
   name "Dropbox"
   desc "Client for the Dropbox cloud storage service"
   homepage "https://www.dropbox.com/"
 
   livecheck do
-    url "https://www.dropbox.com/download?plat=mac&full=1#{livecheck_query}"
+    url "https://gh-proxy.org/https://www.dropbox.com/download?plat=mac&full=1#{livecheck_query}"
     regex(%r{/Dropbox(?:%20|[._-])v?(\d+(?:\.\d+)+)}i)
     strategy :header_match
   end
