@@ -1,8 +1,8 @@
 cask "luvx-arc-md" do
   arch arm: "arm64", intel: "amd64"
-  version "0.9.2"
-  sha256 arm:   "c3a1f45d4a06c13ab83a577ff177ae0afecc59508f969189a92b5eaa3af18423",
-         intel: "c89c725ae39d921b98223c5e595686a74c83b805921af79de4af3eb9733b276f"
+  version "0.9.3"
+  sha256 arm:   "1af2e0db1e67481baecff79770d8ef3ad4ca3bc03c651aee3bb9d3c755f2329d",
+         intel: "cf41413a90af78659c38355a450efd6ad79d3cd098e61e7706a37fdb8b7d28fc"
 
   url "https://github.com/Ciao1019/ArcMD/releases/download/v#{version}/arcmd-#{version}-#{arch}.dmg"
   name "ArcMD"
