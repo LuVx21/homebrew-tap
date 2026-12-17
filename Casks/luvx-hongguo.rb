@@ -1,7 +1,7 @@
 cask "luvx-hongguo" do
-  version "1.2.37"
-  sha256 arm:   "2103400f16fbd86998125ea0a7218b4533a4d1359a19bf2552f41fae0546a2ed",
-         intel: "2103400f16fbd86998125ea0a7218b4533a4d1359a19bf2552f41fae0546a2ed"
+  version "1.2.38"
+  sha256 arm:   "cd70050d9bc4ae224b650d674fa41c0a40bdb80e30eee3b62f01d820bb90fc3c",
+         intel: "cd70050d9bc4ae224b650d674fa41c0a40bdb80e30eee3b62f01d820bb90fc3c"
 
   url "https://gh-proxy.org/https://github.com/yangbin1322/hongguo-player/releases/download/v#{version}/hongguo-v#{version}-macos-universal.zip"
   name "hongguo"
