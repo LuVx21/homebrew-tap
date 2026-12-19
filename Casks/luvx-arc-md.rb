@@ -12,6 +12,7 @@ cask "luvx-arc-md" do
   depends_on :macos
 
   app "ArcMD.app"
+  binary "#{appdir}/ArcMD.app/Contents/MacOS/ArcMD", target: "arcmd"
 
   postflight_steps do
     run "/usr/bin/xattr",
@@ -21,6 +22,8 @@ cask "luvx-arc-md" do
   zap trash: [
     "~/.arcmd",
     "~/Library/Application Support/ArcMD",
+    "~/Library/Caches/com.cizai.arcmd",
     "~/Library/Preferences/com.cizai.arcmd.plist",
+    "~/Library/Saved Application State/com.cizai.arcmd.savedState",
   ]
 end
