@@ -36,7 +36,7 @@ formula_urls=(
 )
 # 常用
 formula_urls+=(
-
+    "https://${github}/Homebrew/homebrew-core/Formula/p/prettier.rb"
 )
 
 # 先下载到临时文件，成功后再替换，避免下载失败时把原文件清空
