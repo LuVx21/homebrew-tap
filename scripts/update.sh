@@ -11,13 +11,14 @@ proxy="https://gh-proxy.org/"
 cask_urls=(
     "https://${github}/chen08209/homebrew-tap/refs/heads/main/Casks/flclash.rb"
     "https://${github}/Ender-Wang/homebrew-tap/refs/heads/main/Casks/swifka.rb"
+    "https://${github}/komi-store/homebrew-komi-store/refs/heads/main/Casks/komi-store.rb"
     "https://${github}/lifedever/homebrew-tap/refs/heads/main/Casks/pastememo.rb"
     "https://${github}/lifedever/homebrew-tap/refs/heads/main/Casks/task-tick.rb"
+    "https://${github}/localsend/homebrew-localsend/refs/heads/main/Casks/localsend.rb"
     "https://${github}/momenbasel/homebrew-pesty/refs/heads/main/Casks/pesty.rb"
+    "https://${github}/sorrycc/Mayoi/refs/heads/main/Casks/mayoi.rb"
     "https://${github}/t8y2/homebrew-tap/refs/heads/main/Casks/motty.rb"
     "https://${github}/ys-ll/homebrew-uniterm/refs/heads/main/Casks/uniterm.rb"
-    "https://${github}/komi-store/homebrew-komi-store/refs/heads/main/Casks/komi-store.rb"
-    "https://${github}/sorrycc/Mayoi/refs/heads/main/Casks/mayoi.rb"
 )
 # 常用
 cask_urls+=(

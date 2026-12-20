@@ -1,5 +1,5 @@
-
 Actions自动更新:
+
 | rb                               | APP                             | Apple Silicon                                     | Intel                                              |
 | :------------------------------- | :------------------------------ | :------------------------------------------------ | :------------------------------------------------- |
 | Casks/luvx-ad-cleaner.rb         | rddmwmddr/android-ad-cleaner    | AndroidAdCleaner-#{VERSION}-mac-arm64.dmg         | AndroidAdCleaner-#{VERSION}-mac-intel.dmg          |
@@ -25,6 +25,7 @@ Actions自动更新:
 | Casks/luvx-zap.rb                | zerx-lab/zap                    | Zap-arm64.dmg                                     | Zap-intel.dmg                                      |
 
 非自动更新:
+
 | rb                           | APP                   | Apple Silicon                      | Intel |
 | :--------------------------- | :-------------------- | :--------------------------------- | :---- |
 | Casks/luvx-mini-clipboard.rb | PGshen/mini-clipboard | Mini-Clipboard.dmg                 |       |
