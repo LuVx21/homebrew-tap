@@ -1,5 +1,4 @@
 Actions自动更新:
-
 | rb                               | APP                             | Apple Silicon                                     | Intel                                              |
 | :------------------------------- | :------------------------------ | :------------------------------------------------ | :------------------------------------------------- |
 | Casks/luvx-ad-cleaner.rb         | rddmwmddr/android-ad-cleaner    | AndroidAdCleaner-#{VERSION}-mac-arm64.dmg         | AndroidAdCleaner-#{VERSION}-mac-intel.dmg          |
