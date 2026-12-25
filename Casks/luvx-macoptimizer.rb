@@ -1,3 +1,4 @@
+# auto-update: enabled=true repo=ddlmanus/MacOptimizer arm=MacOptimizer-v#{version}-AppleSilicon.dmg intel=MacOptimizer-v#{version}-Intel.dmg
 cask "luvx-macoptimizer" do
   arch arm: "AppleSilicon", intel: "Intel"
 
@@ -10,7 +11,6 @@ cask "luvx-macoptimizer" do
   desc "System cleaner and optimizer"
   homepage "https://github.com/ddlmanus/MacOptimizer"
 
-  # app "MacOptimizer-v#{version}-#{arch}.app", target: "MacOptimizer.app"
   depends_on :macos
 
   app "Mac优化大师.app", target: "MacOptimizer.app"

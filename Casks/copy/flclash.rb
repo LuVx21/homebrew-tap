@@ -1,11 +1,11 @@
 cask "flclash" do
-  version "0.9.6"
+  version "0.9.7"
 
   on_macos do
     arch arm: "arm64", intel: "amd64"
 
-    sha256 arm:   "ca57f25f2f24f5c5a1891951204a7ab1b41c4676b831ddeda8e8d27f0aa1a899",
-           intel: "f7bd5b07b863c750656603ec85830f3a8d0389a779de2c5bdbaf4152b3cce408"
+    sha256 arm:   "d7af796411493b5dbdd0771d48d7eb83bb2677da3470134a8255a466c889a498",
+           intel: "b7cf75e422c5605ada6684858513569447968ee8c4623a4b5a0867fd2582712b"
 
     url "https://gh-proxy.org/https://github.com/concord-net/FlClash/releases/download/v#{version}/FlClash-#{version}-macos-#{arch}.dmg"
   end

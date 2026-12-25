@@ -1,3 +1,4 @@
+# auto-update: enabled=true repo=tiny-craft/tiny-rdm arm=TinyRDM_#{version}_mac_arm64.dmg intel=TinyRDM_#{version}_mac_intel.dmg
 cask "luvx-tiny-rdm" do
   arch arm: "arm64", intel: "intel"
 

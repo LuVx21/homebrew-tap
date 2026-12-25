@@ -1,5 +1,7 @@
+# auto-update: enabled=true repo=hoowhoami/EchoMusic arm=EchoMusic-#{version}-mac-arm64.zip intel=EchoMusic-#{version}-mac-x64.zip
 cask "luvx-echo-music" do
   arch arm: "arm64", intel: "x64"
+
   version "2.3.3"
   sha256 arm:   "fd160532a393eda96861088215f71022bf89d8601e1ca97dab357ac928423025",
          intel: "9474e5723113756747c91b6f1a2bccee651173e4cde13aa908cf16e782de6b0d"

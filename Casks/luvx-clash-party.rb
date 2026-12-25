@@ -1,8 +1,10 @@
+# auto-update: enabled=true repo=mihomo-party-org/clash-party arm=clash-party-macos-#{version}-arm64.pkg intel=clash-party-macos-#{version}-x64.pkg
 cask "luvx-clash-party" do
   arch arm: "arm64", intel: "x64"
-  version "2.0.5"
-  sha256 arm:   "3c2c595d7ac7c3df295da6c32ab6b970d31d2aa9c746b489daabc2851114d080",
-         intel: "c12c59b82191a151df9e16248c2d3033a3c54b188da96b4aa1ba24c16008f2ca"
+
+  version "2.0.6"
+  sha256 arm:   "ebfdda1ce16f1784c23c35c44f014a09142bb4a64f584bcb1981cf4cd8290840",
+         intel: "a6a92500c455d9f9876b94a6f70fa84fd9f2758a59c136270021042ce6683bca"
 
   url "https://gh-proxy.org/https://github.com/mihomo-party-org/clash-party/releases/download/v#{version}/clash-party-macos-#{version}-#{arch}.pkg"
   name "Clash Party"

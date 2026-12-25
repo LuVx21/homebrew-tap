@@ -2,13 +2,13 @@ cask "orbit" do
   version "1.1.16"
   sha256 :no_check # required as upstream 302 redirects outdated versions to the latest
 
-  url "https://gh-proxy.org/https://orbitformac.com/downloads/Orbit-#{version}.dmg"
+  url "https://orbitformac.com/downloads/Orbit-#{version}.dmg"
   name "Orbit for Mac"
   desc "Multiple Google accounts in isolated sessions in one window"
   homepage "https://orbitformac.com/"
 
   livecheck do
-    url "https://gh-proxy.org/https://orbitformac.com/appcast-v#{version.major}.xml"
+    url "https://orbitformac.com/appcast-v#{version.major}.xml"
     strategy :sparkle, &:short_version
   end
 

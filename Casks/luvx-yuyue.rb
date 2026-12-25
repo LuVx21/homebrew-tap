@@ -1,5 +1,7 @@
+# auto-update: enabled=true repo=inokoru/yuyue arm=Yuyue-mac-arm64.zip intel=Yuyue-mac-x86_64.zip
 cask "luvx-yuyue" do
   arch arm: "arm64", intel: "x86_64"
+
   version "0.3.1"
   sha256 arm:   "8feeb7634aa85daca7901049ea5442edc2804e7bd2a60bc427329bab732be030",
          intel: "9ea3884d14f865a3b8c1cd509a3cf178472f38adac54de4db88427b73008c6cb"

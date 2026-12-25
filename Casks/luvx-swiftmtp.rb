@@ -1,3 +1,4 @@
+# auto-update: enabled=true repo=Neighbor-Z/SwiftMTP arm=SwiftMTP-#{version}.dmg intel=SwiftMTP-#{version}.dmg
 cask "luvx-swiftmtp" do
   version "1.3.2"
   sha256 "a4ee7d51e7b656910d4802e1aef8d34ce85c02b8264abd19498fb7e689a673b5"

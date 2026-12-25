@@ -1,7 +1,7 @@
+# auto-update: enabled=true repo=yangbin1322/hongguo-player arm=hongguo-v#{version}-macos-universal.zip intel=hongguo-v#{version}-macos-universal.zip
 cask "luvx-hongguo" do
-  version "1.2.39"
-  sha256 arm:   "6d67e28527663708399c040a3ffdaff48497c43dca28bbfd798ec03bf0e016c8",
-         intel: "6d67e28527663708399c040a3ffdaff48497c43dca28bbfd798ec03bf0e016c8"
+  version "1.2.40"
+  sha256 "1003e1d52b48f15e2e4e236d3248861eadfdeae2e16f79dcfaed40790f24d4ce"
 
   url "https://gh-proxy.org/https://github.com/yangbin1322/hongguo-player/releases/download/v#{version}/hongguo-v#{version}-macos-universal.zip"
   name "hongguo"

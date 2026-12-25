@@ -1,3 +1,4 @@
+# auto-update: enabled=true repo=zerx-lab/zap arm=Zap-arm64.dmg intel=Zap-intel.dmg
 cask "luvx-zap" do
   arch arm: "arm64", intel: "intel"
 

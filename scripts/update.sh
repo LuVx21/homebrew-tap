@@ -26,7 +26,6 @@ cask_urls+=(
     "https://${github}/Homebrew/homebrew-cask/refs/heads/main/Casks/l/lap.rb"
     "https://${github}/Homebrew/homebrew-cask/refs/heads/main/Casks/n/neohtop.rb"
     "https://${github}/Homebrew/homebrew-cask/refs/heads/main/Casks/o/orbit.rb"
-    "https://${github}/Homebrew/homebrew-cask/refs/heads/main/Casks/t/thinkrail.rb"
     "https://${github}/Homebrew/homebrew-cask/refs/heads/main/Casks/z/zedis.rb"
 )
 
@@ -36,29 +35,31 @@ formula_urls=(
 )
 # 常用
 formula_urls+=(
-    "https://${github}/Homebrew/homebrew-core/Formula/p/prettier.rb"
+    "https://${github}/Homebrew/homebrew-core/refs/heads/main/Formula/p/prettier.rb"
 )
 
-# 先下载到临时文件，成功后再替换，避免下载失败时把原文件清空
 fetch() {
-    local url="$1" dest="$2" apply_proxy="${3:-0}" tmp
+    local url="$1" dest="$2" tmp
+    mkdir -p "$(dirname "$dest")" || return 1
     tmp="$(mktemp "${dest}.XXXXXX")" || return 1
-    if curl -fsSL --retry 3 --connect-timeout 10 "$url" -o "$tmp"; then
-        if [[ "$apply_proxy" == "1" ]]; then
-            # 只给 cask 文件中的 url 加上代理前缀，已带前缀的跳过
-            PROXY="$proxy" perl -pi -e 's{(url ")https://(?!gh-proxy\.org/)}{$1$ENV{PROXY}https://}g' "$tmp"
-        fi
-        mv "$tmp" "$dest"
-    else
+    if ! curl -fsSL --retry 3 --connect-timeout 10 --max-time 120 "$url" -o "$tmp"; then
         rm -f "$tmp"
         echo "下载失败: $url" >&2
         return 1
     fi
+    # 只给 url 行里指向 github.com 的链接加代理前缀
+    if ! PROXY="$proxy" perl -pi -e 's{\b(url[ \t(]+["\x27])(https://github\.com/)}{$1$ENV{PROXY}$2}g' "$tmp"; then
+        rm -f "$tmp"
+        echo "代理替换失败: $dest" >&2
+        return 1
+    fi
+    chmod 644 "$tmp" || { rm -f "$tmp"; return 1; }
+    mv "$tmp" "$dest" || { rm -f "$tmp"; return 1; }
 }
 
 failed=0
 for url in "${cask_urls[@]}"; do
-    fetch "$url" "./Casks/copy/$(basename "$url")" 1 || failed=1
+    fetch "$url" "./Casks/copy/$(basename "$url")" || failed=1
 done
 
 for url in "${formula_urls[@]}"; do

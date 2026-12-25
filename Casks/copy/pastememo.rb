@@ -1,9 +1,9 @@
 cask "pastememo" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "1.20.0"
-  sha256 arm:   "f39af8c6ae6f652c77a09c9d7df0154fdaccf08e533e4458c4395ee9c796dfbe",
-         intel: "0be724b7e135addc34717bbb506038f68786761a9944e1526d8099d1ee4f16e3"
+  version "1.20.1"
+  sha256 arm:   "27fac2989fa7873c066acf6114be202d5d899c3be6a8988d5e495a2b4f8b4467",
+         intel: "57e776014ffcf2792a49b6bce3fd86885fa842413308c790cd98897efdeefd9a"
 
   url "https://gh-proxy.org/https://github.com/lifedever/PasteMemo-app/releases/download/v#{version}/PasteMemo-#{version}-#{arch}.dmg"
   name "PasteMemo"

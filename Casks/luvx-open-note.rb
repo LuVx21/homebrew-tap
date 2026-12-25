@@ -1,3 +1,4 @@
+# auto-update: enabled=true repo=The-Flash-7/open-note arm=OpenNote-v#{version}-mac_arm64.dmg intel=OpenNote-v#{version}-mac_x86_64.dmg
 cask "luvx-open-note" do
   arch arm: "arm64", intel: "x86_64"
 
@@ -21,5 +22,7 @@ cask "luvx-open-note" do
   end
 
   zap trash: [
+    "~/Library/Application Support/net.zsdn.opennote",
+    "~/Library/LaunchAgents/net.zsdn.opennote.autostart.plist",
   ]
 end

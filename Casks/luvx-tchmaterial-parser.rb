@@ -1,3 +1,4 @@
+# auto-update: enabled=true repo=happycola233/tchMaterial-parser arm=tchMaterial-parser-mac-arm64.zip intel=tchMaterial-parser-mac-x64.zip
 cask "luvx-tchmaterial-parser" do
   arch arm: "arm64", intel: "x64"
 

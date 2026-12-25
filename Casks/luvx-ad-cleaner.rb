@@ -1,5 +1,7 @@
+# auto-update: enabled=true repo=rddmwmddr/android-ad-cleaner arm=AndroidAdCleaner-#{version}-mac-arm64.dmg intel=AndroidAdCleaner-#{version}-mac-intel.dmg
 cask "luvx-ad-cleaner" do
   arch arm: "arm64", intel: "intel"
+
   version "0.4.5"
   sha256 arm:   "9c77b717f2541412c7ab4e1a9aceb7340c8cbbc597ccac5b0b3f7cdf947d87c0",
          intel: "8c4eca9aad35cff3d6f8ffabf93e2ce65d2d7f22998fda3986cecd87ad4f26bf"

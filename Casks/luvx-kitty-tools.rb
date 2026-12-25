@@ -1,5 +1,7 @@
+# auto-update: enabled=true repo=YyAdnBug/kitty-tools arm=Kitty.Tools_#{version}_arm64.dmg intel=Kitty.Tools_#{version}_x86_64.dmg
 cask "luvx-kitty-tools" do
   arch arm: "arm64", intel: "x86_64"
+
   version "0.11.0"
   sha256 arm:   "d009b06df135ec7ff493aa2d97d7e4b3418ddd6967deed23f5fa96909eeb7e7d",
          intel: "68813f1da98ccee51ebd158a982ec50ea61af532cb6bdda5de38f8e9dc8ec0da"
