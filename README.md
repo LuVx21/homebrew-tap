@@ -13,6 +13,7 @@ Actions自动更新:
 | Casks/luvx-kitty-tools.rb        | YyAdnBug/kitty-tools            | Kitty.Tools_#{VERSION}_arm64.dmg                  | Kitty.Tools_#{VERSION}_x86_64.dmg                  |
 | Casks/luvx-macoptimizer.rb       | ddlmanus/MacOptimizer           | MacOptimizer-v#{VERSION}-AppleSilicon.dmg         | MacOptimizer-v#{VERSION}-Intel.dmg                 |
 | Casks/luvx-mdm.rb                | anefzaoui/misterdownloadmanager | MisterDownloadManager-v#{VERSION}-macos-arm64.dmg | MisterDownloadManager-v#{VERSION}-macos-x86_64.dmg |
+| Casks/luvx-open-note.rb          | The-Flash-7/open-note           | OpenNote-v#{VERSION}-mac_arm64.dmg                | OpenNote-v#{VERSION}-mac_x86_64.dmg                |
 | Casks/luvx-orbit.rb              | ycl-2004/Orbit                  | Orbit-macOS-v#{VERSION}.zip                       | Orbit-macOS-v#{VERSION}.zip                        |
 | Casks/luvx-pixwit.rb             | yun-cun-li/PixWit               | PixWit-#{VERSION}-macOS-arm64.dmg                 |                                                    |
 | Casks/luvx-rayburst.rb           | AnInsomniacy/rayburst           | Rayburst_#{VERSION}_aarch64.dmg                   | Rayburst_#{VERSION}_x64.dmg                        |
@@ -25,10 +26,8 @@ Actions自动更新:
 
 非自动更新:
 
-| rb                           | APP                   | Apple Silicon                      | Intel |
-| :--------------------------- | :-------------------- | :--------------------------------- | :---- |
-| Casks/luvx-mini-clipboard.rb | PGshen/mini-clipboard | Mini-Clipboard.dmg                 |       |
-| Casks/luvx-open-note.rb      | The-Flash-7/open-note | OpenNote-v#{VERSION}-mac_arm64.dmg |       |
-|                              |                       |                                    |       |
+| rb                           | APP                   | Apple Silicon      | Intel |
+| :--------------------------- | :-------------------- | :----------------- | :---- |
+| Casks/luvx-mini-clipboard.rb | PGshen/mini-clipboard | Mini-Clipboard.dmg |       |
 
 https://github.com/echoVic/clipnest
