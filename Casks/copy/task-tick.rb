@@ -1,9 +1,9 @@
 cask "task-tick" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "1.25.4"
-  sha256 arm:   "8c6fa6912bb925b2acdc900b88c536196be0749b4d90438bd7b27353a2e32d29",
-         intel: "58ddd10b1f9a4b212109ad9f5c2e21fac489b3a753decc90d102afa7cd832dc7"
+  version "1.26.0"
+  sha256 arm:   "fe30f47870735a11f0dbad64fe2c7fb9bd0b6c81fa1962e79a323b639adba2d1",
+         intel: "82d6e2774a5f51ebdb2e22ef18cd98eae7b5c01316d52c605c71ec2534446a62"
 
   url "https://gh-proxy.org/https://github.com/lifedever/TaskTick/releases/download/v#{version}/TaskTick-#{version}-#{arch}.dmg"
   name "TaskTick"
